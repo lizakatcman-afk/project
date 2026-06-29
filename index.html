@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>הזמנת פיצה</title>
+<link rel="stylesheet" href="style.css" />
+<script src="script.js"></script>
+</head>
+
+<body onload="init()">
+    <h2>הזמנת פיצה</h2>
+
+    <div class="block">
+        <h3>שם מלא</h3>
+        <input id="fullName" type="text" oninput="checkReady()" placeholder="הכנס שם" />
+    </div>
+
+    <div class="block">
+        <h3>גודל הפיצה (בחר אחד)</h3>
+        <label><input type="radio" name="size" value="קטנה"   onclick="chooseSize('sizeSmall')" /> קטנה</label>
+        <label><input type="radio" name="size" value="בינונית" onclick="chooseSize('sizeMedium')" /> בינונית</label>
+        <label><input type="radio" name="size" value="גדולה"   onclick="chooseSize('sizeLarge')" /> גדולה</label>
+        <div>
+            <img id="sizeSmall"  class="pic small"  src="images/pizza-small.png"  alt="פיצה קטנה" />
+            <img id="sizeMedium" class="pic medium" src="images/pizza-medium.png" alt="פיצה בינונית" />
+            <img id="sizeLarge"  class="pic large"  src="images/pizza-large.png"  alt="פיצה גדולה" />
+        </div>
+    </div>
+
+    <div class="block">
+        <h3>תוספות (אפשר כמה)</h3>
+        <label><input type="checkbox" id="top0" onclick="toggleTopping(0)" /> גבינה</label>
+        <label><input type="checkbox" id="top1" onclick="toggleTopping(1)" /> פטריות</label>
+        <label><input type="checkbox" id="top2" onclick="toggleTopping(2)" /> זיתים</label>
+        <label><input type="checkbox" id="top3" onclick="toggleTopping(3)" /> בצל</label>
+        <label><input type="checkbox" id="top4" onclick="toggleTopping(4)" /> פלפל</label>
+        <div>
+            <img id="topImg0" class="actpic" src="images/cheese.png"    alt="גבינה" />
+            <img id="topImg1" class="actpic" src="images/mushrooms.png" alt="פטריות" />
+            <img id="topImg2" class="actpic" src="images/olives.png"    alt="זיתים" />
+            <img id="topImg3" class="actpic" src="images/onion.png"     alt="בצל" />
+            <img id="topImg4" class="actpic" src="images/pepper.png"    alt="פלפל" />
+        </div>
+    </div>
+
+    <div class="block">
+        <h3>הערות להזמנה</h3>
+        <textarea id="notes" rows="3"></textarea>
+    </div>
+
+    <input type="button" id="sendBtn" value="שלח הזמנה" onclick="sendOrder()" disabled />
+
+    <div id="summaryBox" class="summaryBox">
+        <h3>סיכום הזמנה</h3>
+        <div id="summary"></div>
+    </div>
+</body>
+</html>
